@@ -1,0 +1,62 @@
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="css/register.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Login</h2>
+      <form id="loginForm" action="#" method="post" novalidate>
+        <div class="form-group">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <div class="form-group">
+          <label for="confirm-password">Confirm Password:</label>
+          <input
+            type="password"
+            id="confirm-password"
+            name="confirm-password"
+            required
+          />
+        </div>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <script>
+      const form = document.getElementById("loginForm");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault(); // evita que el formulario se envíe de inmediato
+
+        const data = new FormData(form);
+        const username = data.get("username");
+        const password = data.get("password");
+        const confirmPassword = data.get("confirm-password");
+        const errors = [];
+
+        if (username.length < 3 || username.length > 30)
+          errors.push(
+            "El username debe tener al menos 3 caracteres o menos de 30"
+          );
+        if (password.length < 8)
+          errors.push("La contraseña debe tener al menos 8 caracteres");
+        if (password !== confirmPassword)
+          errors.push("Las contraseñas no coinciden");
+
+        const errorsDiv = document.getElementById("errors");
+        if (errors.length > 0) {
+          const err1 = document.createElement("div");
+          err1.id = "errors";
+          document.body.appendChild(err1);
+          err1.innerHTML = errors.join("<br>");
+        } else {
+          form.submit(); // solo se envía si no hay errores
+        }
+      });
+    </script>
+  </body>
+</html>
