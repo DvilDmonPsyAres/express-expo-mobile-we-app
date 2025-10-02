@@ -15,4 +15,30 @@ function authMiddleware(req, res, next) {
   });
 }
 
-module.exports = authMiddleware;
+function verifyToken(req, res, next) {
+  console.log("iniciando verify token");
+  const token = req.cookies.token; // esto es lo que falla si no hay cookie
+  if (!token) {
+    console.log("No hay token en la cookie");
+    return res.redirect("/login");
+  }
+
+  jwt.verify(token, SECRET_KEY, (err, decoded) => {
+    if (err) {
+      console.log("Token inválido");
+      return res.redirect("/login");
+    }
+    req.userId = decoded.id;
+    req.username = decoded.username;
+    /*console.log(
+      "auth before next() to test middleware token:",
+      token,
+      "decodedid: ",
+      req.userId,
+      "decoded username: ",
+      req.username
+    );*/ console.log("antes del next en auth");
+    next();
+  });
+}
+module.exports = { authMiddleware, verifyToken };

@@ -29,15 +29,24 @@
 
     <script>
       const form = document.getElementById("loginForm");
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault(); // evita que el formulario se envíe de inmediato
-
-        const data = new FormData(form);
-        const username = data.get("username");
-        const password = data.get("password");
-        const confirmPassword = data.get("confirm-password");
+        /*
+              const data = new FormData(form);
+              const username = data.get("username");
+              const password = data.get("password");
+              const confirmPassword = data.get("confirm-password");
+              */
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirm-password").value;
         const errors = [];
-
+        console.log(
+          "testing addeventlistener en button form con submit:",
+          username,
+          password
+        );
         if (username.length < 3 || username.length > 30)
           errors.push(
             "El username debe tener al menos 3 caracteres o menos de 30"
@@ -53,8 +62,25 @@
           err1.id = "errors";
           document.body.appendChild(err1);
           err1.innerHTML = errors.join("<br>");
+          return;
+        }
+        //incluir credenciales para que la coockie se guarde
+        const res = await fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+          credentials: "include", //la coockie jwt se guarde
+        });
+
+        if (res.redirected) {
+          window.location.href = res.url; // navegar al homepage
         } else {
-          form.submit(); // solo se envía si no hay errores
+          try {
+            const data = await res.json();
+            alert(data.message || "Error en login");
+          } catch {
+            alert("error inesperado login");
+          }
         }
       });
     </script>

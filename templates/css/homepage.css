@@ -1,0 +1,88 @@
+body {
+  user-select: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: hsl(218deg 50% 91%);
+  min-height: 100vh;
+  margin: 0;
+  font-family: sans-serif;
+}
+
+.container {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  width: 900px;
+  max-width: 95%;
+  margin-top: 20px;
+}
+
+h2 {
+  text-align: center;
+  color: hsl(219, 58%, 41%);
+  margin-bottom: 20px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.profile img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-right: 20px;
+  border: 2px solid hsl(219, 58%, 41%);
+}
+
+.sections {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.section {
+  flex: 1 1 250px;
+  background: hsl(218deg 50% 98%);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.section h3 {
+  color: hsl(219, 58%, 41%);
+  margin-bottom: 15px;
+}
+
+textarea,
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 2px solid hsl(218deg 50% 91%);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+button {
+  padding: 10px 15px;
+  background-color: hsl(219, 83%, 69%);
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: hsl(219, 58%, 31%);
+}

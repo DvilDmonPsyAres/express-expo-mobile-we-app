@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Homepage</title>
+    <link rel="stylesheet" href="css/homepage.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="profile">
+        <img id="profilePic" src="default-avatar.png" alt="Profile Pic" />
+        <div>
+          <h2 id="username">Usuario</h2>
+          <p id="email">email@dominio.com</p>
+        </div>
+      </div>
+
+      <div class="sections">
+        <!-- Sección Tests -->
+        <div class="section" id="testsSection">
+          <h3>Tests para Clientes</h3>
+          <select id="testSelect">
+            <option value="test1">Test 1</option>
+            <option value="test2">Test 2</option>
+            <option value="test3">Test 3</option>
+          </select>
+          <button id="applyTestBtn">Aplicar Test</button>
+        </div>
+
+        <!-- Sección Diario -->
+        <div class="section" id="diarySection">
+          <h3>Diario Personal</h3>
+          <form id="diaryForm">
+            <input
+              type="text"
+              id="title"
+              name="title"
+              placeholder="Título de tu nota"
+              required
+            />
+
+            <textarea
+              id="content"
+              name="content"
+              rows="8"
+              placeholder="Escribe tus notas aquí..."
+              required
+            ></textarea>
+
+            <button type="submit">Guardar Diario</button>
+          </form>
+        </div>
+
+        <!-- Sección Noticias -->
+        <div class="section" id="newsSection">
+          <h3>Noticias</h3>
+          <ul id="newsList"></ul>
+        </div>
+      </div>
+    </div>
+    <script>
+      console.log("testing homepage");
+      document
+        .getElementById("diaryForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const title = document.getElementById("title").value;
+          const content = document.getElementById("content").value;
+
+          const response = await fetch("/", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ title, content }),
+          });
+
+          if (response.ok) {
+            alert("Diario guardado con éxito ✅");
+            document.getElementById("diaryForm").reset();
+          } else {
+            alert("Error al guardar ❌");
+          }
+        });
+    </script>
+  </body>
+</html>

@@ -5,10 +5,13 @@ const app = express();
 require("dotenv").config();
 //const bcrypt = require("bcrypt");
 const cors = require("cors");
-app.use(cors());
+const cookieParser = require("cookie-parser");
 
+app.use(cors());
+app.use(cookieParser());
 app.use(express.json());
 app.use(express.static("templates"));
+
 app.use(express.urlencoded({ extended: true }));
 
 // Enable trust proxy if your server is behind a reverse proxy
@@ -27,6 +30,8 @@ app.use((req, res, next) => {
   console.log(clientData);*/
   next();
 });
+//html login
+app.use("/homepage", require("./routes/homepage"));
 //html login
 app.use("/login", require("./routes/login"));
 //expo-app login

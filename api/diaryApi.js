@@ -3,10 +3,10 @@ const express = require("express");
 const router = express.Router();
 const db = require("../db");
 //cast token and middleware
-const auth = require("../middleware/auth");
+const { authMiddleware, verifyToken } = require("../middleware/auth");
 
 // Crear entrada
-router.get("/", auth, (req, res) => {
+router.get("/", authMiddleware, (req, res) => {
   console.log("📌 GET /apiDiary con userId:", req.user);
   const userId = req.user.id;
   console.log("testing token get diaryapi", userId);
@@ -21,7 +21,7 @@ router.get("/", auth, (req, res) => {
   });
 });
 
-router.post("/", auth, (req, res) => {
+router.post("/", authMiddleware, (req, res) => {
   const { title, content } = req.body;
   const userId = req.user.id;
   const sql = `
@@ -38,7 +38,7 @@ router.post("/", auth, (req, res) => {
 });
 
 // Eliminar entrada
-router.delete("/:id", auth, (req, res) => {
+router.delete("/:id", authMiddleware, (req, res) => {
   const sql = "DELETE FROM diary WHERE diary_id = ? AND user_id = ?";
   db.run(sql, [req.params.id, req.user.id], function (err) {
     if (err) return res.status(500).json({ error: "Error DB" });

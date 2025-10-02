@@ -12,6 +12,9 @@ router.use(express.json());
 router.use(express.static("../templates"));
 router.use(express.urlencoded({ extended: true }));
 
+const jwt = require("jsonwebtoken");
+const SECRET_KEY = process.env.JWT_SECRET;
+
 // Ruta de login
 router.get("/", (req, res) => {
   console.log("get login");
@@ -55,8 +58,23 @@ router.post("/", (req, res) => {
           .json({ success: false, message: "Contraseña incorrecta" });
       }
 
+      // generar token
+      const token = jwt.sign(
+        { id: user.id, username: user.username },
+        SECRET_KEY,
+        {
+          expiresIn: "2h",
+        }
+      );
       // Login exitoso
-      res.json({ success: true, message: "Login correcto", userId: user.id });
+      res.cookie("token", token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production", // solo HTTPS en prod
+        sameSite: "Strict", // evita CSRF basico
+        maxAge: 60 * 60 * 1000, // 1 hora
+      });
+      console.log("antes de redirect homepage en login.js");
+      res.redirect("/homepage");
     });
   });
 });
